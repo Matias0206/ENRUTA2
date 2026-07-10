@@ -1,0 +1,273 @@
+:root {
+    --rojo-principal: #D91A2A;
+    --rojo-oscuro: #990F1B;
+    --blanco-puro: #FFFFFF;
+    --gris-fondo: #F8F9FA;
+    --gris-cuadro: #E9ECEF;
+    --gris-texto-guia: #6C757D;
+    --negro-carbon: #1A1A1A;
+    --gris-lineas: #DEE2E6;
+    /* INTERVENCION */
+    --color-crema: #FFF8F0;
+    --color-primario: #C1440E;
+    --color-oscuro: #2C2420;
+    /*FIN DE INTERVENCION*/
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--gris-fondo);
+    color: var(--negro-carbon);
+    padding: 60px 20px;
+}
+/* INTERVENCION */
+#encabezado{
+    height: 70px;
+    background-color: var(--color-crema);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    display: flex; /*todo horizontal*/
+    justify-content: space-between; /*items derecha izquierda*/
+    align-items: center;
+    padding: 0 40px;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 10;
+}
+
+#encabezado a{
+    text-decoration: none; /*quita el subrayado*/
+}
+
+.logo{
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--color-primario);
+}
+
+ul{
+    display: flex; /*relacion padre-hijo - pone los items horizontal*/
+    list-style-type: none; /*quita los puntos de la lista*/
+}
+
+#menu ul li a{
+    padding: 10px 16px;
+    font-size: 17px; /*tamaño de letra*/
+    font-weight: 600;
+    color: var(--color-oscuro);
+    border-radius: 6px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#menu ul li a:hover{
+    background-color: var(--color-primario);
+    color: white;
+}
+/*FIN DE INTERVENCION*/
+
+.ofertas-container {
+    max-width: 1200px;
+    /*margin-top: 65px;*/
+    margin: 65px auto;
+}
+
+.header-abstracto {
+    position: relative;
+    margin-bottom: 60px;
+    padding-left: 20px;
+}
+
+.header-abstracto h1 {
+    font-size: 3.5rem;
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -2px;
+    text-transform: uppercase;
+}
+
+.header-abstracto h1 span {
+    color: var(--rojo-principal);
+}
+
+.header-abstracto .subtitulo-principal {
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-top: 15px;
+    color: var(--rojo-oscuro);
+}
+
+.header-abstracto .bloque-decorativo {
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    width: 55px;
+    height: 55px;
+    background-color: var(--rojo-principal);
+    opacity: 0.12;
+    z-index: -1;
+    transform: rotate(12deg);
+}
+
+/* Bloques Estructurados por Filas */
+.bloque-fila {
+    margin-bottom: 80px;
+}
+
+/* Subtítulos de Fila */
+.subtitulo-fila {
+    font-size: 1.3rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--negro-carbon);
+    border-bottom: 3px solid var(--rojo-principal);
+    padding-bottom: 8px;
+    margin-bottom: 40px;
+    letter-spacing: 1px;
+    display: inline-block;
+}
+
+/* Rejilla de 3 Columnas por Fila */
+.grid-ofertas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* Tarjeta Estática */
+.tarjeta-abstracta {
+    background: var(--blanco-puro);
+    border: 1px solid var(--gris-lineas);
+    padding: 25px;
+    position: relative;
+    /* transición suave para el movimiento */
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.3s ease;
+}
+
+.tarjeta-abstracta.destacado {
+    border-top: 4px solid var(--rojo-principal);
+}
+
+/* Contenedores de Imagen */
+.contenedor-imagen {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    margin-bottom: 30px;
+}
+
+.cuadro-imagen-guia {
+    width: 100%;
+    height: 100%;
+    background-color: var(--gris-cuadro);
+    border: 1px dashed var(--gris-texto-guia);
+    position: relative;
+    z-index: 2;
+}
+
+.borde-desplazado {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 100%;
+    height: 100%;
+    border: 2px solid var(--rojo-principal);
+    z-index: 1;
+    /* Transición para el movimiento del marco trasero */
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Textos e Información */
+.tag-duracion {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--rojo-principal);
+    border: 1px solid var(--rojo-principal);
+    padding: 2px 8px;
+    display: inline-block;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.tarjeta-abstracta h3 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.tarjeta-abstracta p {
+    font-size: 0.9rem;
+    color: #495057;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+/*  Efecto Hover en la Tarjeta */
+.tarjeta-abstracta:hover {
+    transform: translateY(-5px); /* Eleva la tarjeta sutilmente */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05); /* Le da un ligero volumen */
+}
+
+/* Efecto Hover en el Borde Trasero */
+.tarjeta-abstracta:hover .borde-desplazado {
+    /* El borde rojo se desplaza en dirección opuesta */
+    transform: translate(-6px, -6px); 
+}
+
+/* Zona de Precios */
+.precio-zona {
+    display: flex;
+    align-items: baseline;
+    border-top: 1px dashed var(--gris-lineas);
+    padding-top: 15px;
+}
+
+.precio-zona .moneda {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--negro-carbon);
+    margin-right: 4px;
+}
+
+.precio-zona .monto {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--rojo-principal);
+    line-height: 1;
+}
+
+.precio-zona .usd {
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+/* Ajuste para Tablets y Móviles */
+@media (max-width: 992px) {
+    .grid-ofertas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .grid-ofertas {
+        grid-template-columns: 1fr;
+    }
+    .header-abstracto h1 {
+        font-size: 2.5rem;
+    }
+}
+
+.img-oferta {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}

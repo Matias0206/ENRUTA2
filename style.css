@@ -1,0 +1,236 @@
+:root{
+    --color-crema: #FFF8F0;
+    --color-oscuro: #2C2420;
+    --color-gris-texto: #6b6660;
+    --color-primario: #C1440E;
+    --color-acento: #2F6F4E;
+    --color-borde: #ececec;
+    --color-fondo-suave: #FAFAF8;
+}
+
+*{
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--color-oscuro);
+    background-color: #ffffff;
+}
+
+/* ---------- Encabezado ---------- */
+#encabezado{
+    height: 70px;
+    background-color: var(--color-crema);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 10;
+}
+
+#encabezado a{
+    text-decoration: none;
+}
+
+.logo{
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--color-primario);
+}
+
+#menu ul{
+    display: flex;
+    list-style-type: none;
+}
+
+#menu ul li a{
+    padding: 10px 16px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--color-oscuro);
+    border-radius: 6px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#menu ul li a:hover{
+    background-color: var(--color-primario);
+    color: white;
+}
+
+/* ---------- Etiquetas ---------- */
+.etiqueta{
+    display: inline-block;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--color-primario);
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.etiqueta-clara{
+    color: #ffffff;
+}
+
+/* ---------- Hero ---------- */
+.hero{
+    position: relative;
+    margin-top: 70px;
+}
+
+.banner{
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    display: block;
+}
+
+.hero::after{
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.15), rgba(0,0,0,0.45));
+}
+
+.hero-texto{
+    position: absolute;
+    bottom: 40px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    z-index: 2;
+    color: white;
+}
+
+.hero-texto h1{
+    font-size: 36px;
+    font-weight: 600;
+}
+
+/* ---------- Frase ---------- */
+#frase{
+    padding: 55px 100px;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+#frase p{
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--color-gris-texto);
+}
+
+/* ---------- Secciones ---------- */
+#seccion-ofertas{
+    background-color: var(--color-fondo-suave);
+}
+
+#seccion-tours{
+    background-color: white;
+}
+
+.alineacion{
+    padding: 60px 100px;
+}
+
+.seccion-titulo{
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 32px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    flex-direction: column;
+}
+
+.seccion-titulo h2{
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.seccion-titulo-centro{
+    align-items: center;
+    text-align: center;
+}
+
+/* ---------- Grid de tarjetas (compartida con Ofertas y Tours) ---------- */
+.grid-tarjetas{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 28px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.tarjeta{
+    background-color: #ffffff;
+    border: 1px solid var(--color-borde);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.tarjeta:hover{
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    transform: translateY(-3px);
+}
+
+.tarjeta img{
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    display: block;
+}
+
+.tarjeta-info{
+    padding: 18px 20px 22px;
+    text-align: left;
+}
+
+.tarjeta-info h3{
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.tarjeta-info p{
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--color-gris-texto);
+}
+
+/* ---------- Blogs ---------- */
+#blogs{
+    background-color: var(--color-fondo-suave);
+    text-align: center;
+}
+
+.blogs-texto{
+    max-width: 600px;
+    margin: 0 auto;
+    color: var(--color-gris-texto);
+    font-size: 15px;
+    text-align: center;
+}
+
+/* ---------- Footer ---------- */
+footer{
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid var(--color-borde);
+    background-color: var(--color-oscuro);
+}
+
+footer h3{
+    color: var(--color-gris-texto);
+    text-align: center;
+    color: white;
+}
